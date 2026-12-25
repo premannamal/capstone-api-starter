@@ -57,4 +57,26 @@ class ProductRepositoryTest {
         assertEquals(EXPECTED_NUMBER_OF_CATEGORY_ID1, actual.size(), "Because I tried to get product 1 from the database.");
     }
 
+    @Test
+    public void getAllProductsCategoryId2() {
+        int EXPECTED_NUMBER_OF_CATEGORY_ID2 = 18;
+        // act
+        List<Product> actual = productService.search(2, null, null, null);
+
+        // assert
+        assertNotNull(actual, "Because initially there are 20 categoryid with value 1 in products table in grocerystore database.");
+        assertEquals(EXPECTED_NUMBER_OF_CATEGORY_ID2, actual.size(), "Because I tried to get product 1 from the database.");
+    }
+
+    @Test
+    public void getAllProductsCategoryId3() {
+        int EXPECTED_NUMBER_OF_CATEGORY_ID3 = 24;
+        // act
+        List<Product> actual = productService.search(3, null, null, null);
+
+        // assert
+        assertNotNull(actual, "Because initially there are 20 categoryid with value 1 in products table in grocerystore database.");
+        assertEquals(EXPECTED_NUMBER_OF_CATEGORY_ID3, actual.size(), "Because I tried to get product 1 from the database.");
+    }
+
 }
