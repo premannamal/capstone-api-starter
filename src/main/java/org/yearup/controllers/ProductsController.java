@@ -55,6 +55,7 @@ public class ProductsController
 
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
+    //@PreAuthorize("hasRole('ADMIN')") --- suggested alternate
     public Product updateProduct(@PathVariable int id, @RequestBody Product product)
     {
         if (productService.getById(id) == null)
