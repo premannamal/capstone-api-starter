@@ -13,9 +13,12 @@ import org.yearup.service.ProductService;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+//import static jdk.internal.classfile.impl.verifier.VerifierImpl.verify;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
 // @DataJpaTest
 @SpringBootTest
@@ -105,5 +108,51 @@ class ProductServiceTest {
         assertNotNull(actual, "Because there is 1 Product with Black Sub Catagory in products table in grocerystore database.");
         assertEquals(expectedNumberOfProducts, actual.size(), "Because we expect to get " + expectedNumberOfProducts + " products from the database.");
     }
+
+    @Test
+    public void putProductsByUpdatingAllAttributes() {
+
+        Product expectedProductAfterUpdate = new Product(1, "Smartphone", BigDecimal.valueOf(499.99), 1, "A powerful smartphone with advanced features.", "Black", 50, false, "smartphone.jpg");
+
+        //act
+        Product actual = productService.update(1, expectedProductAfterUpdate);
+
+        // assert
+        assertNotNull(actual, "Because there is 1 Product with product id = 1 in products table in grocerystore database.");
+        assertEquals(expectedProductAfterUpdate.getName(), actual.getName(), "Because we expect to have the same updated product name in the database.");
+        assertEquals(expectedProductAfterUpdate.getPrice(), actual.getPrice(), "Because we expect to have the same updated product price in the database.");
+        assertEquals(expectedProductAfterUpdate.getCategoryId(), actual.getCategoryId(), "Because we expect to have the same updated product category Id in the database.");
+        assertEquals(expectedProductAfterUpdate.getDescription(), actual.getDescription(), "Because we expect to have the same updated product Description the database.");
+        assertEquals(expectedProductAfterUpdate.getSubCategory(), actual.getSubCategory(), "Because we expect to have the same updated product Sub Category in the database.");
+        assertEquals(expectedProductAfterUpdate.getStock(), actual.getStock(), "Because we expect to have the same updated product Stock in the database.");
+        assertEquals(expectedProductAfterUpdate.isFeatured(), actual.isFeatured(), "Because we expect to have the same updated product Featured in the database.");
+        assertEquals(expectedProductAfterUpdate.getImageUrl(), actual.getImageUrl(), "Because we expect to have the same updated product Image URL in the database.");
+    }
+
+
+    @Test
+    public void shouldThrowExceptionWhenUpdatingNonExistingProduct() {
+
+        // Arrange
+        int productId = 99999;
+
+        Product expectedProductAfterUpdate = new Product(productId, "Smartphone", BigDecimal.valueOf(499.99), 1, "A powerful smartphone with advanced features.", "Black", 50, false, "smartphone.jpg");
+
+        //act
+
+        // Act & Assert
+        NoSuchElementException exception = assertThrows(
+                NoSuchElementException.class,
+                () -> productService.update(
+                        productId, expectedProductAfterUpdate
+                )
+        );
+
+        assertEquals("No value present", exception.getMessage());
+
+        //verify(productRepository, never()).save(any(Product.class));
+
+    }
+
 
 }

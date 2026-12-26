@@ -7,7 +7,10 @@ import org.yearup.models.Product;
 import java.util.List;
 
 @Repository
-public interface ProductRepository extends JpaRepository<Product, Integer>
-{
+public interface ProductRepository extends JpaRepository<Product, Integer> {
     List<Product> findByCategoryId(int categoryId);
+
+    //Following is added by me
+    //List<Product> findById(int productId);
+
 }
