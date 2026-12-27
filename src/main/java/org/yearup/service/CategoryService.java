@@ -28,7 +28,6 @@ public class CategoryService
     {
         // get category by id
         return categoryRepository.findById(categoryId).orElse(null);
-        // return null;
     }
 
     public Category create(Category category)
