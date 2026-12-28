@@ -1,6 +1,7 @@
 package org.yearup.controllers;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.*;
 import org.springframework.web.bind.annotation.*;
@@ -10,7 +11,7 @@ import org.yearup.service.ProfileService;
 import org.yearup.service.UserService;
 
 @RestController
-@RequestMapping("profile")
+@RequestMapping("/profile")
 @CrossOrigin
 public class ProfileController {
 
@@ -33,7 +34,8 @@ public class ProfileController {
         if (authentication == null || !authentication.isAuthenticated()) {
             return ResponseEntity.status(401).build();
         }
-
+        System.out.println("authentication = " + authentication);
+        System.out.println("principal = " + authentication.getPrincipal());
         String username = authentication.getName();
         User user = userService.getByUserName(username);
 
@@ -52,6 +54,7 @@ public class ProfileController {
 
 
     @PutMapping
+    //@PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Profile> updateProfile(
             Authentication authentication,
             @RequestBody Profile updatedProfile) {
