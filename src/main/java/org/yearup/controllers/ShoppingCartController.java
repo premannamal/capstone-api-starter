@@ -46,7 +46,7 @@ public class ShoppingCartController
     // https://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
 
-    @PostMapping("/products/${productId}")
+    //@PostMapping("/products/${productId}")
     public ResponseEntity<ShoppingCart> addProduct(@PathVariable Integer productId, Principal principal)
     {
         String userName = principal.getName();
@@ -68,7 +68,7 @@ public class ShoppingCartController
     // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated;
     // return the cart (200 OK)
-    @PutMapping("/products/${productId}")
+    //@PutMapping("/products/${productId}")
     public ResponseEntity<ShoppingCart> updateProduct(@PathVariable Integer productId, @RequestBody Integer quantity, Principal principal) {
 
         String userName = principal.getName();
