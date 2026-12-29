@@ -66,6 +66,11 @@ public class ProfileController {
         String username = authentication.getName();
         User user = userService.getByUserName(username);
 // check this condition and throw an error if not true. updatedProfile.getUserId() == user.getId()
+        if ( updatedProfile.getUserId() != user.getId() )
+        {
+            throw new IllegalArgumentException("User Ids do not match!");
+        }
+
         if (user == null) {
             return ResponseEntity.status(404).build();
         }
