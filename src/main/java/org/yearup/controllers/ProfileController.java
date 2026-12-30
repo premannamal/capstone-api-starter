@@ -56,8 +56,8 @@ public class ProfileController {
     @PutMapping
     //@PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Profile> updateProfile(
-            Authentication authentication,
-            @RequestBody Profile updatedProfile) {
+            @RequestBody Profile updatedProfile,
+            Authentication authentication) {
 
         if (authentication == null || !authentication.isAuthenticated()) {
             return ResponseEntity.status(401).build();
@@ -65,18 +65,27 @@ public class ProfileController {
 
         String username = authentication.getName();
         User user = userService.getByUserName(username);
-// check this condition and throw an error if not true. updatedProfile.getUserId() == user.getId()
-        if ( updatedProfile.getUserId() != user.getId() )
-        {
-            throw new IllegalArgumentException("User Ids do not match!");
-        }
 
         if (user == null) {
             return ResponseEntity.status(404).build();
         }
 
-        Profile profile = profileService.updateProfile(user.getId(), updatedProfile);
-        return ResponseEntity.ok(profile);
+        Profile profile = profileService.getProfileByUserId(user.getId());
+
+        if (profile == null) {
+            return ResponseEntity.status(404).build();
+        }
+
+// check this condition and throw an error if not true. updatedProfile.getUserId() == user.getId()
+        if (profile.getUserId() != user.getId() )
+        {
+            System.out.println("profile.getuserid = " + profile.getUserId());
+            System.out.println("user.getid = " + user.getId());
+            throw new IllegalArgumentException("User Ids do not match!");
+        }
+
+        Profile profile2 = profileService.updateProfile(user.getId(), updatedProfile);
+        return ResponseEntity.ok(profile2);
     }
     /*
     @PutMapping
