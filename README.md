@@ -6,13 +6,17 @@ It has got transparent pricing as prices are shown real time as and when they ar
 
 ## Core Features & Architecture
 
-**Product Catalog & Search (Phases 1 & 2):** Supports retrieving full product lists, filtering by category, subcategory, and min/max price ranges, and enforcing role-based access control so administrators can add or remove categories while standard users cannot
-**Persistent Shopping Cart (Phase 3):** Uses the logged-in user's identity (Principal) across controller, service, and repository layers to view full cart details, add items (incrementing quantities if already present), update item counts (or remove items if set to zero or below), and clear the cart
-**User Profile Management (Phase 4):** Authenticates users so they can retrieve and update their own profile information 
-**Checkout & Order Processing (Phase 5):** Converts the active items in a user's shopping cart into a completed order and clears the cart
-**Front-End Integration:** Connects the back-end API to a browser-based storefront (`capstone-client-grocery-store`) for visual browsing, login, price filtering, and cart management
+* **Product Catalog & Search (Phases 1 & 2):** Supports retrieving full product lists, filtering by category, subcategory, and min/max price ranges, and enforcing role-based access control so administrators can add or remove categories while standard users cannot.
 
-## Hierarchy
+* **Persistent Shopping Cart (Phase 3):** Uses the logged-in user's identity (Principal) across controller, service, and repository layers to view full cart details, add items (incrementing quantities if already present), update item counts (or remove items if set to zero or below), and clear the cart.
+
+* **User Profile Management (Phase 4):** Authenticates users so they can retrieve and update their own profile information.
+
+* **Checkout & Order Processing (Phase 5):** Converts the active items in a user's shopping cart into a completed order and clears the cart.
+
+* **Front-End Integration:** Connects the back-end API to a browser-based storefront (`capstone-client-grocery-store`) for visual browsing, login, price filtering, and cart management.
+
+## Datamodel
 
 ![Screenshot](Screenshot_datamodel.png)
 
@@ -56,10 +60,10 @@ It has got transparent pricing as prices are shown real time as and when they ar
 
 ## Technologies Used
 
-* Java 27 [0.1.5]
-* IntelliJ IDEA [0.1.5]
-* InSomnia [0.1.5]
-* Swagger for running API’s [0.1.5]
+* Java 27
+* IntelliJ IDEA 
+* InSomnia 
+* Swagger for running API’s
 
 ## Demo
 
@@ -69,13 +73,15 @@ It has got transparent pricing as prices are shown real time as and when they ar
 
 ## A piece of code I am proud of
 
-**Authenticated Shopping Cart Logic:** Authentication via Spring Security’s Principal object was a new concept in Capstone 3, and the ShoppingCartController uses it to securely identify who is logged in without relying on a user ID passed in the URL 
-**Profile Ownership Safety Check (Profile Controller):** Showing how one verified that the submitted profile's userId matches the authenticated principal’s user ID before allowing an update demonstrates defensive programming and attention to expected behavior beyond basic requirements
+* **Authenticated Shopping Cart Logic:** Authentication via Spring Security’s Principal object was a new concept in Capstone 3, and the ShoppingCartController uses it to securely identify who is logged in without relying on a user ID passed in the URL.
+
+* **Profile Ownership Safety Check (Profile Controller):** Showing how one verified that the submitted profile's userId matches the authenticated principal’s user ID before allowing an update demonstrates defensive programming and attention to expected behavior beyond basic requirements.
 
 ## Future Enhancements
 
-**Delivery Address Integration** Expand the checkout and profile features so users can save a delivery address to their profile and automatically post it during checkout
-**Inventory Stock Validation** Connect checkout with product stock counts so inventory automatically decrements when an order is placed and prevents users from ordering out-of-stock items
+* **Delivery Address Integration** Expand the checkout and profile features so users can save a delivery address to their profile and automatically post it during checkout.
+
+* **Inventory Stock Validation** Connect checkout with product stock counts so inventory automatically decrements when an order is placed and prevents users from ordering out-of-stock items.
 
 ## Resources
 
